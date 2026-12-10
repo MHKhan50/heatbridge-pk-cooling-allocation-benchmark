@@ -2,6 +2,8 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24228980.svg)](https://doi.org/10.5281/zenodo.24228980)
 
+**Status:** complete (v0.1.0, archived on Zenodo).
+
 **A synthetic benchmark for allocating cooling-centre places during heatwaves with power and water outages, framed on Pakistani cities.**
 
 When a heatwave comes with load-shedding and water shortages, a city's cooling centres can host fewer people than their nominal capacity. HeatBridge-PK asks how three simple allocation rules share those reduced places between neighbourhoods with different heat exposure, social vulnerability and access barriers, and what each rule costs.
