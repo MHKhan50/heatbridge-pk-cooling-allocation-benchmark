@@ -1,6 +1,7 @@
 # HeatBridge-PK
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24228980.svg)](https://doi.org/10.5281/zenodo.24228980)
+[![tests](https://github.com/MHKhan50/heatbridge-pk-cooling-allocation-benchmark/actions/workflows/tests.yml/badge.svg)](https://github.com/MHKhan50/heatbridge-pk-cooling-allocation-benchmark/actions/workflows/tests.yml)
 
 **Status:** complete (v0.1.0, archived on Zenodo).
 
