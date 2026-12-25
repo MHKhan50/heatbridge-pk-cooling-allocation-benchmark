@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from heatbridge_pk.core import POLICIES  # noqa: E402
 from heatbridge_pk.analysis import paired_bootstrap_ci, run_analysis, run_sweep, summarise
 from heatbridge_pk.core import allocate, effective_capacity, evaluate, generate_scenarios
 from heatbridge_pk.cli import main
@@ -46,7 +47,7 @@ class AnalysisTests(unittest.TestCase):
 
     def test_summary_shape(self):
         rows = run_sweep(4, 8, 3, 11, capacity_scales=(1.0, 2.0), reach_limits=(None, 5.0))
-        self.assertEqual(len(rows), 2 * 2 * 4 * 3)
+        self.assertEqual(len(rows), 2 * 2 * 4 * len(POLICIES))
         summary = summarise(rows, seed=11)
         self.assertEqual(len(summary["settings"]), 4)
         first = summary["settings"][0]

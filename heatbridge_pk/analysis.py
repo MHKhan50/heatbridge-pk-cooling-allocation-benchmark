@@ -109,9 +109,16 @@ def summarise(rows: Sequence[Dict[str, object]], seed: int) -> Dict[str, object]
                 low, high = paired_bootstrap_ci(paired, seed)
                 diffs[policy][metric] = {"mean": round(_mean(paired), 4),
                                          "ci95_low": round(low, 4), "ci95_high": round(high, 4)}
+        gap = {}
+        for metric in ("risk_weighted_coverage", "mean_travel_distance_km", "low_vulnerability_coverage"):
+            paired = [float(a[metric]) - float(b[metric])
+                      for a, b in zip(by_policy["lp_risk_optimal"], by_policy["vulnerability_first"])]
+            low, high = paired_bootstrap_ci(paired, seed)
+            gap[metric] = {"mean": round(_mean(paired), 4), "ci95_low": round(low, 4), "ci95_high": round(high, 4)}
         out.append({"capacity_scale": scale, "reach_limit": reach,
                     "mean_capacity_to_demand_ratio": ratio, "scenarios": len(by_policy["nearest"]),
-                    "policy_means": means, "difference_vs_nearest": diffs})
+                    "policy_means": means, "difference_vs_nearest": diffs,
+                    "optimal_minus_vulnerability_first": gap})
     return {"synthetic_only": True, "seed": seed, "bootstrap_replicates": BOOTSTRAP_REPLICATES,
             "settings": out}
 
@@ -143,7 +150,8 @@ def plot(summary: Dict[str, object], path: Path) -> bool:
     except ImportError:
         print("matplotlib not installed; skipping the figure (pip install -r requirements.txt)")
         return False
-    colours = {"nearest": "#8a94a8", "vulnerability_first": "#1F4E9C", "resilience_aware": "#E3A800"}
+    colours = {"nearest": "#e8b100", "vulnerability_first": "#1f4e9c", "resilience_aware": "#7bc96f",
+               "lp_risk_optimal": "#c8102e"}
     styles = {"none": "-", "5km": "--"}
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
     for ax, metric, title in zip(axes, ("risk_weighted_coverage", "low_vulnerability_coverage"),
@@ -164,7 +172,7 @@ def plot(summary: Dict[str, object], path: Path) -> bool:
         ax.grid(alpha=0.3)
     axes[0].set_ylabel("Mean over 60 synthetic scenarios")
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=3, fontsize=8, frameon=False)
+    fig.legend(handles, labels, loc="lower center", ncol=4, fontsize=8, frameon=False)
     fig.tight_layout(rect=(0, 0.14, 1, 1))
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=150)

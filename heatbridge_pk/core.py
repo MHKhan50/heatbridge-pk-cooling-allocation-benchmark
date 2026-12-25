@@ -69,7 +69,7 @@ def _distance(a: "Neighbourhood | Shelter", b: "Neighbourhood | Shelter") -> flo
     return math.hypot(a.x_km - b.x_km, a.y_km - b.y_km)
 
 
-POLICIES = ("nearest", "vulnerability_first", "resilience_aware")
+POLICIES = ("nearest", "vulnerability_first", "resilience_aware", "lp_risk_optimal")
 
 
 def effective_capacity(shelter: Shelter, capacity_scale: float = 1.0) -> float:
@@ -91,6 +91,10 @@ def allocate(neighbourhoods: List[Neighbourhood], shelters: List[Shelter], polic
         raise ValueError("capacity_scale must be positive")
     if max_distance_km is not None and max_distance_km <= 0:
         raise ValueError("max_distance_km must be positive or None")
+    if policy == "lp_risk_optimal":
+        from .optimal import allocate_lp
+
+        return allocate_lp(neighbourhoods, shelters, capacity_scale, max_distance_km)
     remaining = {s.shelter_id: effective_capacity(s, capacity_scale) for s in shelters}
     by_id = {s.shelter_id: s for s in shelters}
     if policy == "nearest":
